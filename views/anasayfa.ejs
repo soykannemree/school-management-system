@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8" />
+    <title>Anasayfa</title>
+    <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+    <%- include('partials/navbar', { title: 'Anasayfa' }) %>
+
+    <main class="container">
+        <h1>Hoş geldin, <%= user.username %>!</h1>
+
+        <div class="grid">
+
+            <section class="card">
+                <h2>📌 Duyurular</h2>
+                <% if (duyurular.length === 0) { %>
+                    <p>Duyuru bulunmamaktadır.</p>
+                <% } else { %>
+                    <ul>
+                        <% duyurular.forEach(duyuru => { %>
+                            <li><strong><%= duyuru.baslik %></strong>: <%= duyuru.icerik %></li>
+                        <% }) %>
+                    </ul>
+                <% } %>
+            </section>
+
+            <section class="card">
+                <h2>📚 Notlarım</h2>
+                <% if (notlar.length === 0) { %>
+                    <p>Henüz notunuz yok.</p>
+                <% } else { %>
+                    <ul>
+                        <% notlar.forEach(not => { %>
+                            <li><strong><%= not.ders %></strong>: <%= not.not %></li>
+                        <% }) %>
+                    </ul>
+                <% } %>
+            </section>
+
+            <section class="card">
+                <h2>📅 Devamsızlık Bilgileri</h2>
+                <% if (devamsizliklar.length === 0) { %>
+                    <p>Devamsızlık kaydı yok.</p>
+                <% } else { %>
+                    <ul>
+                        <% devamsizliklar.forEach(dev => { %>
+                            <li><%= new Date(dev.tarih).toLocaleDateString('tr-TR') %> — <%= dev.durum %></li>
+                        <% }) %>
+                    </ul>
+                <% } %>
+            </section>
+
+<% if (user.role === 'ogretmen') { %>
+  <section class="yonetim-paneli">
+    <h2>🛠️ Yönetim Paneli</h2>
+
+    <div class="kart-container">
+
+      <!-- Duyuru Kartı -->
+      <div class="yonetim-kart">
+        <h3>Duyuru Ekle</h3>
+        <form action="/ogretmen/duyuru-ekle" method="POST">
+          <input type="text" name="baslik" placeholder="Başlık" required>
+          <textarea name="icerik" placeholder="İçerik" required></textarea>
+          <button type="submit">Ekle</button>
+        </form>
+      </div>
+
+      <!-- Not Kartı -->
+      <div class="yonetim-kart">
+        <h3>Not Ekle</h3>
+        <form action="/ogretmen/ekle" method="POST">
+          <input type="text" name="ogrenci" placeholder="Öğrenci Adı" required>
+          <input type="text" name="ders" placeholder="Ders Adı" required>
+          <input type="number" name="not" placeholder="Not" required>
+          <button type="submit">Ekle</button>
+        </form>
+      </div>
+
+      <!-- Devamsızlık Kartı -->
+      <div class="yonetim-kart">
+        <h3>Devamsızlık Ekle</h3>
+        <form action="/ogretmen/devamsizlik-ekle" method="POST">
+          <input type="text" name="ogrenci" placeholder="Öğrenci Adı" required>
+          <input type="date" name="tarih" required>
+          <select name="durum" required>
+            <option value="Devamsız">Devamsız</option>
+            <option value="Geldi">Geldi</option>
+          </select>
+          <button type="submit">Ekle</button>
+        </form>
+      </div>
+
+    </div>
+  </section>
+<% } %>
+
+
+
+        </div>
+    </main>
+
+</body>
+</html>

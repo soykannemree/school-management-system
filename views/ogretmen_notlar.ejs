@@ -1,0 +1,29 @@
+<%- include('partials/navbar', { title: 'Notlar', user: user }) %>
+
+<h1>Notlar Yönetimi</h1>
+
+<form action="/ogretmen/ekle" method="POST">
+  <label>Öğrenci Adı: <input type="text" name="ogrenci" required></label>
+  <label>Ders: <input type="text" name="ders" required></label>
+  <label>Not: <input type="number" name="not" min="0" max="100" required></label>
+  <label>Sınıf:
+    <select name="sinif" required>
+      <% for(let i = 9; i <= 12; i++) { %>
+        <option value="<%= i %>"><%= i %>. Sınıf</option>
+      <% } %>
+    </select>
+  </label>
+  <button type="submit">Not Ekle</button>
+</form>
+
+<ul>
+  <% notlar.forEach(not => { %>
+    <li>
+      <%= not.ogrenci %> - <%= not.ders %> - <%= not.sinif %>. Sınıf - <%= not.not %>
+      <form action="/ogretmen/sil/<%= not._id %>" method="POST" style="display:inline;">
+        <button type="submit">Sil</button>
+      </form>
+      <a href="/ogretmen/duzenle/<%= not._id %>">Düzenle</a>
+    </li>
+  <% }) %>
+</ul>

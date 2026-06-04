@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Devamsızlık</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+  <%- include('partials/navbar', { title: 'Devamsizlik', user: user }) %>
+
+  <main class="container">
+    <h1>Devamsızlık Bilgileri</h1>
+
+    <div class="devamsizlik-listesi">
+      <% if (devamsizliklar.length === 0) { %>
+        <p>Devamsızlık kaydı bulunamadı.</p>
+      <% } else { %>
+        <% devamsizliklar.forEach(d => { %>
+          <div class="devamsizlik-karti">
+            <strong><%= new Date(d.tarih).toLocaleDateString('tr-TR') %></strong>
+            <p>Durum: <%= d.durum %></p>
+          </div>
+        <% }) %>
+      <% } %>
+    </div>
+  </main>
+
+</body>
+</html>

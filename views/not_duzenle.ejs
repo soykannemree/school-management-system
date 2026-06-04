@@ -1,0 +1,17 @@
+<%- include('partials/navbar', { title: 'Not Düzenle', user: user }) %>
+
+<h1>Not Düzenle</h1>
+
+<form action="/ogretmen/duzenle/<%= not._id %>" method="POST">
+  <label>Öğrenci Adı: <input type="text" name="ogrenci" value="<%= not.ogrenci %>" required></label>
+  <label>Ders: <input type="text" name="ders" value="<%= not.ders %>" required></label>
+  <label>Not: <input type="number" name="not" min="0" max="100" value="<%= not.not %>" required></label>
+  <label>Sınıf:
+    <select name="sinif" required>
+      <% for(let i = 9; i <= 12; i++) { %>
+        <option value="<%= i %>" <%= not.sinif == i ? 'selected' : '' %>><%= i %>. Sınıf</option>
+      <% } %>
+    </select>
+  </label>
+  <button type="submit">Güncelle</button>
+</form>

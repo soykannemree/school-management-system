@@ -1,0 +1,30 @@
+<%- include('partials/navbar', { title: 'Anasayfa' }) %>
+
+<h1>Öğretmen Anasayfa</h1>
+
+<div>
+  <h2>Notlar</h2>
+  <ul>
+    <% notlar.forEach(not => { %>
+      <li><%= not.ogrenci %> - <%= not.ders %> : <%= not.not %></li>
+    <% }) %>
+  </ul>
+</div>
+
+<div>
+  <h2>Duyurular</h2>
+  <ul>
+    <% duyurular.forEach(duyuru => { %>
+      <li><%= duyuru.baslik %> - <%= duyuru.icerik %></li>
+    <% }) %>
+  </ul>
+</div>
+
+<div>
+  <h2>Devamsızlıklar</h2>
+  <ul>
+    <% devamsizliklar.forEach(d => { %>
+      <li><%= d.ogrenci %> - <%= d.tarih.toDateString() %> : <%= d.durum %></li>
+    <% }) %>
+  </ul>
+</div>

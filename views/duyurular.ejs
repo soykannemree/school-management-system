@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Duyurular</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+  <%- include('partials/navbar', { title: 'Duyurular', user: user }) %>
+
+  <main class="container">
+    <h1>Duyurular</h1>
+
+    <div class="duyuru-listesi">
+      <% if (duyurular.length === 0) { %>
+        <p>Henüz duyuru yok.</p>
+      <% } else { %>
+        <% duyurular.forEach(d => { %>
+          <div class="duyuru-karti">
+            <h3><%= d.baslik %></h3>
+            <p><%= d.icerik %></p>
+          </div>
+        <% }) %>
+      <% } %>
+    </div>
+  </main>
+
+</body>
+</html>
